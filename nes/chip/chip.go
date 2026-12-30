@@ -21,7 +21,7 @@ func WritePPUCTRL(value uint8) { raw.PPUCTRL = value }
 
 func WritePPUMASK(value uint8) { raw.PPUMASK = value }
 
-// ReadPPUSTATUS reads PPUSTATUS. Reading PPUSTATUS clears the VBlank flag and resets the shared PPUSCROLL/PPUADDR write latch.
+// ReadPPUSTATUS reads PPUSTATUS. Reading PPUSTATUS clears the vertical blank flag and resets the shared PPUSCROLL/PPUADDR write latch.
 func ReadPPUSTATUS() uint8 { return raw.PPUSTATUS }
 
 func WriteOAMADDR(value uint8) { raw.OAMADDR = value }

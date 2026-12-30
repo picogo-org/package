@@ -43,7 +43,7 @@ func PutUint8(value uint8) {
 			hundreds++
 		}
 		PutChar(hundreds)
-	} else if value < 10 { // 10..99 fall through to the tens loop below
+	} else if value < 10 { // 10..99 fall through to the tens loop below.
 		PutChar('0' + value)
 		return
 	}
@@ -61,7 +61,7 @@ func PutUint8(value uint8) {
 // Rows 24..29 are valid text rows but lie outside the 32x24 Gr viewport.
 func PutChar(value uint8) {
 	if graphics || value > 127 {
-		return // only ASCII 0..127 is displayed; no line wrap, and newline must be done via SetCursor
+		return // Only ASCII 0..127 is displayed. There is no line wrapping; a new line must be set with SetCursor.
 	}
 	textPutChar(value)
 	if textColumn < 31 {

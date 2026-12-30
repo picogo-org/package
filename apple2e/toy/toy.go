@@ -37,7 +37,7 @@ func PutUint8(value uint8) {
 			hundreds++
 		}
 		PutChar(hundreds)
-	} else if value < 10 { // 10..99 fall through to the tens loop below
+	} else if value < 10 { // 10..99 fall through to the tens loop below.
 		PutChar('0' + value)
 		return
 	}

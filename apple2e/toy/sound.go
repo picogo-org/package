@@ -3,7 +3,7 @@ package toy
 // Melody holds a tinyscore as note and duration pairs.
 type Melody = []uint8
 
-// PlayOnce plays once a tinyscore through the speaker and never returns.
+// PlayOnce plays a tinyscore once through the speaker and returns at the end of the score.
 // The score contains (note, duration) pairs ending with (0, 0). Note 0 with
 // a nonzero duration is a rest. Other zero-duration notes are skipped. The caller must supply a complete, terminated score.
 func PlayOnce(score Melody) {

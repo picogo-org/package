@@ -95,7 +95,7 @@ apple2e_toy_tone_have_note:
     TAX
     LDA apple2e_toy_tone_tbl_pit,X
     STA @{global.toneScratch+1}                 ; T = passes between toggles
-    BEQ apple2e_toy_tone_play_end            ; (degree 0) degrade to stop
+    BEQ apple2e_toy_tone_play_end            ; (degree 0) degrades to a stop
     LDY @{param.duration}
     BEQ apple2e_toy_tone_play_end
 

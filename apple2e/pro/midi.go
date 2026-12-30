@@ -19,7 +19,7 @@ func RestartMidi() {
 }
 
 // TickMidi advances a looping midi2score apple2e-mockingboard stream by one
-// video frame. Call once per VBlank with the same embedded score after InitSound.
+// video frame. Call once per vertical blank with the same embedded score after InitSound.
 func TickMidi(score []uint8) {
 	if !midiPresent {
 		return

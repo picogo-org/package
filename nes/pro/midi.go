@@ -16,7 +16,7 @@ func RestartMidi() {
 }
 
 // TickMidi advances a looping midi2score nes-apu stream by one video frame.
-// Call once per VBlank with the same embedded score after InitSound.
+// Call once per vertical blank with the same embedded score after InitSound.
 func TickMidi(score []uint8) {
 	if midiDelay != 0 {
 		midiDelay--

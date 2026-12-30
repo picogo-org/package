@@ -3,7 +3,7 @@
     LDA @{param.enabled}
     BEQ pce_sprite_clear
 
-    ; CR bit 3 enables the VBlank status flag. Keep CPU IRQs masked.
+    ; CR bit 3 enables the vertical blank status flag. Keep CPU IRQs masked.
     LDA #5
     STA @{global.raw.VDC_SELECT}
     LDA #$88

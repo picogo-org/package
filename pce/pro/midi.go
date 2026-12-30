@@ -31,7 +31,7 @@ func RestartMidi() {
 }
 
 // TickMidi advances a looping midi2score pce-psg stream by one video frame.
-// Call once per VBlank with the same embedded score after InitSound.
+// Call once per vertical blank with the same embedded score after InitSound.
 func TickMidi(score []uint8) {
 	size := uint16(len(score))
 	if size == 0 {

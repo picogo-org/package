@@ -60,13 +60,12 @@ var lineError, lineTwice [2]uint8
 //picogo:asm "plotcell.asm"
 func plotCell(x, y, color uint8) {}
 
-// sprite stores eight consecutive (x, y, color) entries. An all-zero entry is reserved as empty;
+// sprite stores eight consecutive (x, y, color) entries. An all-zero entry is reserved to mean empty;
 // to draw at the origin use a nonzero color. UpdateSprite clears the table.
 var sprite [24]uint8
 
-// SetSpritePixel queues a GR cell for the next update.
-// Note: an all-zero slot reads as empty, so SetSpritePixel(slot, 0, 0, 0)
-// is a silent no-op by design (no error return per canonical API). It queues a tile write in slot 0 through 7 using the passed color argument.
+// SetSpritePixel queues a GR cell in one of slots 0 through 7 for the next update.
+// An entry with x, y, and color all set to zero marks the slot as empty.
 func SetSpritePixel(slot, x, y, color uint8) {
 	if slot >= spriteSlotCount {
 		return

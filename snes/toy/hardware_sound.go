@@ -8,7 +8,7 @@ var spcDriver []uint8 //picogo:readonly
 var spcCommand uint8
 
 // Start's Go call records the dependency used by boot.asm, so lowering retains
-// the loader and its readonly image even when main only uses text functions.
+// the loader and its read-only image even when main only uses text functions.
 //
 //
 //picogo:asm "boot.asm"
@@ -51,7 +51,7 @@ func hwInitSPC700() {
 }
 
 // hwPlayTone sends one packed tinyscore note and waits for its completion ACK.
-// Port 0 is a changing request token, port 1 the note, port 2 the duration.
+// Port 0 is a changing request token, port 1 is the note, and port 2 is the duration.
 func hwPlayTone(note uint8, duration uint8) {
 	raw.APUI01 = note
 	raw.APUI02 = duration

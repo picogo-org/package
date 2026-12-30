@@ -17,8 +17,8 @@ package raw
 // --- PPU Registers ---
 
 var PPUCTRL uint8   //picogo:sfr 0x2000 // VPHB SINN: NMI enable, sprite height, bg/sprite tile select, increment, nametable
-var PPUMASK uint8   //picogo:sfr 0x2001 // BGRs bMmG: color emphasis, sprite/bg enable, left column enable, greyscale
-var PPUSTATUS uint8 //picogo:sfr 0x2002 // VSO- ----: vblank, sprite 0 hit, sprite overflow (read only)
+var PPUMASK uint8   //picogo:sfr 0x2001 // BGRs bMmG: color emphasis, sprite/bg enable, left column enable, grayscale
+var PPUSTATUS uint8 //picogo:sfr 0x2002 // VSO- ----: vertical blank, sprite 0 hit, sprite overflow (read only)
 var OAMADDR uint8   //picogo:sfr 0x2003 // AAAA AAAA: OAM read/write address
 var OAMDATA uint8   //picogo:sfr 0x2004 // DDDD DDDD: OAM data read/write
 var PPUSCROLL uint8 //picogo:sfr 0x2005 // scroll position (write twice: X, then Y)

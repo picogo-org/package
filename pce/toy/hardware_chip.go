@@ -1,4 +1,4 @@
-// Package chip provides PC Engine background tiles using VDC/VCE ports.
+// These helpers provide PC Engine background tiles using the VDC and VCE ports.
 package toy
 
 import "github.com/picogo-org/package/pce/raw"
@@ -6,7 +6,7 @@ import "github.com/picogo-org/package/pce/raw"
 // Native PCE 4bpp tiles: interleaved planes 0/1, then planes 2/3 (32 bytes).
 // ASCII glyphs use pen 1; tiles $F0..$FF are solid pens 0..15.
 // Generate with png2chr --format pce --solid-tiles. The Press Start 2P font
-// license is at png2chr/OFL.txt.
+// license is in pce/OFL.txt.
 // NOTE: host builds see an empty slice (length 0); contents exist only after the picogo embed lowering on hardware.
 var font = []byte{} //picogo:embed "press_start_2p.chr"
 

@@ -4,7 +4,7 @@
     LDA @{param.enabled}
     BEQ snes_sprite_clear
 
-    ; Start a fresh VBlank so the full window is available for the batch.
+    ; Start a fresh vertical blank so the full window is available for the batch.
 snes_sprite_vblank_end:
     BIT @{global.raw.HVBJOY}
     BMI snes_sprite_vblank_end
@@ -25,7 +25,7 @@ snes_sprite_next:
     CMP #24
     BCS snes_sprite_advance
 
-    ; Tilemap word address = $0400 + (y + 2) * 32 + x.
+    ; Tile map word address = $0400 + (y + 2) * 32 + x.
     REP #$20
     AND #$00FF
     ASL A

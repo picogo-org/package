@@ -4,8 +4,8 @@ package toy
 type Melody = []uint8
 
 // PlayOnce plays a terminated tinyscore once using one SPC700 voice.
-// Each (note, duration) pair blocks until complete; (0, 0) restarts the score.
-// Note 0 with a nonzero duration is a rest. Other zero-duration notes are skipped. Each duration unit is about 0.125s.
+// Playback blocks until each note or rest finishes. The (0, 0) pair ends playback.
+// Note 0 with a nonzero duration is a rest. Other zero-duration notes are skipped. Each duration unit is about 0.125 s.
 // The caller must supply a complete score. The driver is loaded before main.
 func PlayOnce(score Melody) {
 	if len(score) == 0 {

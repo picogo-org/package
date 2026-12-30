@@ -6,7 +6,7 @@
     LDA @{param.y}
     CMP #24
     BCS nes_plot_done
-    ; Discard a pending VBlank flag so the write starts in the next VBlank.
+    ; Discard a pending vertical blank flag so the write starts in the next vertical blank.
     BIT @{global.raw.PPUSTATUS}
 nes_plot_vblank:
     BIT @{global.raw.PPUSTATUS}

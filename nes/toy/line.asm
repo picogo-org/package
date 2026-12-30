@@ -132,7 +132,7 @@ nes_line_flush:
     ORA #$F0
     TAY
     LDX #0
-    ; Discard a pending VBlank flag so the write starts in the next VBlank.
+    ; Discard a pending vertical blank flag so the write starts in the next vertical blank.
     BIT @{global.raw.PPUSTATUS}
 nes_line_vblank:
     BIT @{global.raw.PPUSTATUS}

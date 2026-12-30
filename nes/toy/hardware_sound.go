@@ -1,9 +1,6 @@
 package toy
 
-// Sound driver for pulse channel 1. Text glyphs note in hardware_chip.go (Press Start
-// 2P font, license: png2chr/OFL.txt) also apply here:
-// this package only writes timer values; the font/CHR asset is linked by the
-// demo via the packer --chr flag.
+// Sound driver for NES pulse channel 1.
 
 import "github.com/picogo-org/package/nes/raw"
 

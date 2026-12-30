@@ -4,6 +4,7 @@
 |---|---|---|
 | `chip` | `raw` | |
 | `toy` | `raw` | `chip` |
+| `pro` | `raw` | |
 
 - `raw` centralizes SFR definitions and hardware mappings.
 - `chip` exposes hardware IP configuration. Its API varies by platform.
@@ -13,6 +14,6 @@
 ## Font assets
 
 - `pce/toy/press_start_2p.chr` and `snes/toy/press_start_2p.chr` are converted resources derived from the Press Start 2P font.
-- Each of `pce/` and `snes/` carries a copy of the font's SIL Open Font License (`OFL.txt`) next to the derived `.chr` asset it covers. The top-level `OFL.txt` is the same license text.
+- The font's SIL Open Font License is included in [`pce/OFL.txt`](pce/OFL.txt) and [`snes/OFL.txt`](snes/OFL.txt).
 - The rest of this repository is under the MIT License (see `LICENSE`).
 

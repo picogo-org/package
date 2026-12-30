@@ -1,6 +1,6 @@
     LDA @{param.enabled}
     BEQ nes_sprite_clear
-    ; Discard any pending VBlank flag so a late call waits for the next one.
+    ; Discard any pending vertical blank flag so a late call waits for the next one.
     BIT @{global.raw.PPUSTATUS}
 nes_sprite_vblank:
     BIT @{global.raw.PPUSTATUS}

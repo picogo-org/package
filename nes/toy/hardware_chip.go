@@ -1,7 +1,7 @@
-// Hardware implementation: implements NES PPU operations. hwWrite VRAM during vertical blank or with rendering off.
+// Hardware implementation for NES PPU operations. hwWrite writes VRAM during vertical blank or with rendering off.
 package toy
 
-// Text glyphs come from demo/nes/press_start_2p.chr (Press Start 2P font, license: png2chr/OFL.txt); this package only writes tile numbers, the font asset is linked by the demo.
+// Text glyphs come from demo/nes/press_start_2p.chr (Press Start 2P font, license: png2chr/OFL.txt); this package only writes tile numbers; the font asset is linked by the demo.
 
 import "github.com/picogo-org/package/nes/raw"
 

@@ -1,7 +1,8 @@
 package toy
 
 // InKey polls once and returns zero if no mapped key is held.
-// Port 1 takes priority over port 2, then I, II, Up, Down, Left, Right.
+// Port 1 takes priority over port 2. Within each port, button priority is
+// I, II, Up, Down, Left, then Right.
 func InKey() uint8 {
 	first, second := hwReadControllers()
 	if first&0x10 != 0 {

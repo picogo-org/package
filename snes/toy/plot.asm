@@ -11,7 +11,7 @@
     AND #$00FF
     CMP #24
     BCS snes_plot_done
-    ; Wait for the start of a new vblank, even if already in one.
+    ; Wait for the start of a new vertical blank, even if already in one.
     SEP #$20
 snes_plot_vblank_end:
     BIT @{global.raw.HVBJOY}
@@ -21,7 +21,7 @@ snes_plot_vblank_start:
     BPL snes_plot_vblank_start
     REP #$20
 
-    ; Tilemap word address = $0400 + (y + 2) * 32 + x.
+    ; Tile map word address = $0400 + (y + 2) * 32 + x.
     LDA @{param.y}
     AND #$00FF
     ASL A

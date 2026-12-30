@@ -54,7 +54,7 @@ snes_line_loop:
     LDA @{global.lineY}
     CMP #24
     BCS snes_line_advance
-    ; Tilemap word address = $0400 + (y + 2) * 32 + x.
+    ; Tile map word address = $0400 + (y + 2) * 32 + x.
     LDA @{global.lineY}
     AND #$00FF
     ASL A

@@ -3,7 +3,7 @@ package toy
 // Melody holds a tinyscore as note and duration pairs.
 type Melody = []uint8
 
-// PlayOnce plays a terminated tinyscore on the pulse channel and mutes it
+// PlayOnce plays a terminated tinyscore on the PSG and mutes it
 // before returning. Note zero is a rest, and duration units are about 0.125 s.
 func PlayOnce(score Melody) {
 	if len(score) == 0 {

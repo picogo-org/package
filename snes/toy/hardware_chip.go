@@ -17,7 +17,7 @@ func hwAddress(word uint16) {
 func hwLoadGlyph(tile uint16) {}
 
 func hwWrite(value uint8) {
-	// Input polling and cursor calculation may outlast the caller's VBlank.
+	// Input polling and cursor calculation may outlast the caller's vertical blank.
 	// Wait at the actual VRAM write so text also works after Show enables video.
 	hwWaitVBlank()
 	raw.VMDATAL = value

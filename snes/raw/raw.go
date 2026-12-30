@@ -1,4 +1,4 @@
-// Package raw maps snes hardware registers.
+// Package raw maps SNES hardware registers.
 //
 // Aliased widths share one address on purpose: use the width matching
 // the hardware access size; do not merge the aliases.

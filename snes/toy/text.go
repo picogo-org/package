@@ -27,7 +27,7 @@ func PutUint8(value uint8) {
 			hundreds++
 		}
 		PutChar(hundreds)
-	} else if value < 10 { // 10..99 fall through to the tens loop below
+	} else if value < 10 { // 10..99 fall through to the tens loop below.
 		PutChar('0' + value)
 		return
 	}
@@ -41,10 +41,10 @@ func PutUint8(value uint8) {
 	PutChar('0' + value)
 }
 
-// PutChar appends an ASCII character. Call before Show.
+// PutChar appends an ASCII character in text mode.
 func PutChar(value uint8) {
 	if graphics || value > 127 {
-		return // only ASCII 0..127 is displayed; no line wrap, and newline must be done via SetCursor
+		return // Only ASCII 0..127 is displayed. There is no line wrapping; a new line must be set with SetCursor.
 	}
 	textPutChar(value)
 }
@@ -58,14 +58,14 @@ func SetCursor(x uint8, y uint8) {
 	}
 	cursorX = x
 	cursorY = y
-	// Text map base; GR 32x24 area is centered inside it, so the
-	// y+2 centering offset lives in plot.asm/line.asm — keep in sync.
+	// The 32 by 24 GR area is centered within the text map.
+	// Keep the y + 2 offset in plot.asm, line.asm, and sprite.asm in sync.
 	hwAddress(0x0400 + (uint16(y) << 5) + uint16(x))
 }
 
 func textPutChar(value uint8) {
 	if value > 127 {
-		return // static ASCII only; values above 127 are ignored, control bytes <32 write as raw tiles, no wrap
+		return // Static ASCII only: values above 127 are ignored, control bytes <32 are written as raw tiles, and there is no wrapping.
 	}
 	if cursorX > 31 || cursorY > 27 {
 		return
